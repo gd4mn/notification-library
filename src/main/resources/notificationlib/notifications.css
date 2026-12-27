@@ -1,0 +1,36 @@
+/* The Notification Library's styles. A label's selectors name .label too, so they
+   win over an app's broader rules, such as a status bar's dimmed labels. */
+
+/* Banner: a wide band of orange and black stripes, the words on a dark pill */
+.notify-banner {
+    -fx-background-color: linear-gradient(from 0px 0px to 22px 22px, repeat,
+        #f08c00 0%, #f08c00 50%, #1c1c1c 50%, #1c1c1c 100%);
+    -fx-padding: 14 16 14 16;
+}
+.label.notify-banner-words {
+    -fx-text-fill: white; -fx-font-size: 17px; -fx-font-weight: bold; -fx-padding: 8 22 8 22;
+    -fx-background-color: rgba(20,20,20,0.88); -fx-background-radius: 10;
+    -fx-border-color: #f08c00; -fx-border-width: 2; -fx-border-radius: 10;
+}
+
+/* Notice: bold; coloured by its kind */
+.label.notice { -fx-font-weight: bold; }
+.label.notice.caution { -fx-background-color: #f08c00; -fx-text-fill: black; }
+.label.notice.good { -fx-background-color: #2b8a3e; -fx-text-fill: white; }
+.label.notice.busy {
+    -fx-background-color: linear-gradient(from 0px 0px to 14px 14px, repeat,
+        #d4af37 0%, #d4af37 50%, #1c1c1c 50%, #1c1c1c 100%);
+    -fx-text-fill: white;
+}
+.label.notice.busy > .text { -fx-effect: dropshadow(three-pass-box, black, 4, 1.0, 0, 0); }  /* readable on the mustard */
+
+/* TestingSign: red and darker red stripes, white words */
+.testing-sign {
+    -fx-background-color: linear-gradient(from 0px 0px to 14px 14px, repeat,
+        #e0201b 0%, #e0201b 50%, #a8120e 50%, #a8120e 100%);
+    -fx-background-radius: 5; -fx-padding: 3 6 3 6; -fx-spacing: 4;
+}
+.testing-sign > .label {
+    -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 13px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.6), 3, 0.3, 0, 1);
+}
