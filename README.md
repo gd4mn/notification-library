@@ -44,6 +44,29 @@ if (TestingSign.requested("myapp.testing", getParameters().getRaw())) toolbar.ge
 
 The siren is [Lucide](https://lucide.dev)'s (ISC License).
 
+## Swift
+
+The same three notices for SwiftUI apps on the Mac (macOS 26 or later) are a Swift package in `swift/`:
+`Banner`, `Notice` and `TestingSign`, in the same colours and stripes, and `Stripes` for an app's own use.
+In Xcode, add it with File ▸ Add Package Dependencies ▸ Add Local, choosing `swift/`; or, in a package:
+
+```swift
+.package(path: "../NotificationLibrary/swift")
+```
+
+```swift
+import NotificationLibrary
+
+if let warning { Banner(warning) }                 // under the toolbar; no room taken while nil
+Notice("MCP: Claude Code is connected", kind: .good)
+if TestingSign.isRequested(defaultsKey: "MyAppTesting") { TestingSign() }
+```
+
+A Mac app is started with arguments through `open`: `open MyApp.app --args --claudette` shows the sign, and
+so does `--args -MyAppTesting YES`, which sets that key in `UserDefaults` for that run.
+
+`cd swift && swift test` runs its tests.
+
 ## Licence
 
 MIT: see LICENSE.
